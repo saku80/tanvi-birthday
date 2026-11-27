@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Tanvi ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffe0f0,#e8d9ff,#fff0d5);
+    color:#743c88;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    padding:50px 20px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+section.active{
+    display:flex;
+}
+
+.card{
+    background:rgba(255,255,255,.75);
+    padding:40px;
+    border-radius:35px;
+    max-width:950px;
+    width:95%;
+    box-shadow:0 10px 40px #d8a9d9;
+    border:2px solid white;
+}
+
+h1{
+    font-size:clamp(30px,5vw,55px);
+    color:#c34b96;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#a05cbd;
+    margin:20px 0;
+}
+
+p{
+    font-size:19px;
+    line-height:1.8;
+    margin:15px;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#e98acb,#a77bea);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    margin:12px;
+    box-shadow:0 5px 15px #d8a6d5;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 5px 25px #c77acb;
+}
+
+.gift{
+    font-size:120px;
+    cursor:pointer;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-18px);}
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:20px;
+    margin:30px auto;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:25px;
+    border:6px solid white;
+    box-shadow:0 5px 20px #d6a4cf;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.06) rotate(2deg);
+}
+
+.caption{
+    color:#b34d96;
+    font-weight:bold;
+}
+
+.envelope{
+    background:linear-gradient(45deg,#ffe0f3,#eadcff);
+    padding:22px;
+    border-radius:20px;
+    margin:12px;
+    cursor:pointer;
+    font-size:19px;
+}
+
+.message{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin:10px;
+}
+
+.musicbox{
+    background:#fff0fa;
+    padding:25px;
+    border-radius:25px;
+    margin:20px;
+}
+
+iframe{
+    max-width:100%;
+    border-radius:20px;
+}
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    animation:float 7s linear infinite;
+    pointer-events:none;
+    z-index:10;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+footer{
+    padding:20px;
+    color:#a05cbd;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 : WELCOME -->
+
+<section id="welcome" class="active">
+
+<div class="card">
+
+<h2>🚨 SPECIAL ALERT 🚨</h2>
+
+<h1>Hey Tanvi! 💗</h1>
+
+<p>
+A very special person has been detected!
+
+<br>
+
+Someone who is cute, annoying,
+dramatic and impossible to handle! 😂
+</p>
+
+<h2>Are You Ready For Your Surprise?</h2>
+
+<button onclick="showPage('gift')">
+YES! Obviously 😍
+</button>
+
+<button onclick="noButton()">
+NO! 😒
+</button>
+
+<p id="funny"></p>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 2 : GIFT -->
+
+<section id="gift">
+
+<div class="card">
+
+<h1>A Surprise For You! 🎀</h1>
+
+<p>Something magical is waiting for you...</p>
+
+<div class="gift" onclick="showPage('birthday')">
+🎁
+</div>
+
+<h2>Tap To Open Your Gift!</h2>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 3 : BIRTHDAY -->
+
+<section id="birthday">
+
+<div class="card">
+
+<h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+
+<h1>TANVEEEE ❤️</h1>
+
+<p>
+Today is your special day!
+
+May your life always be filled
+with happiness, laughter and love.
+</p>
+
+<h2>Keep Smiling, Birthday Queen! 👑</h2>
+
+<button onclick="showPage('photos')">
+Our Memories 📸
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 4 : PHOTOS -->
+
+<section id="photos">
+
+<div class="card">
+
+<h1>Our Beautiful Memories ❤️</h1>
+
+<p>Five Pictures, Countless Memories!</p>
+
+<div class="gallery">
+
+<div>
+<img src="images/tanvi1.jpg.jpeg"
+alt="Tanvi 1" onclick="zoomPhoto(this)">
+<p class="caption">My Cutie! 💗</p>
+</div>
+
+<div>
+<img src="images/tanvi2.jpg.jpeg"
+alt="Tanvi 2" onclick="zoomPhoto(this)">
+<p class="caption">Beautiful Memories 🌸</p>
+</div>
+
+<div>
+<img src="images/tanvi3.jpg.jpeg"
+alt="Tanvi 3" onclick="zoomPhoto(this)">
+<p class="caption">Partners In Crime 😂</p>
+</div>
+
+<div>
+<img src="images/tanvi4.jpg.jpeg"
+alt="Tanvi 4" onclick="zoomPhoto(this)">
+<p class="caption">Crazy Moments 💜</p>
+</div>
+
+<div>
+<img src="images/tanvi5.jpg.jpeg"
+alt="Tanvi 5" onclick="zoomPhoto(this)">
+<p class="caption">Forever Together ❤️</p>
+</div>
+
+</div>
+
+<button onclick="showPage('music')">
+Our Special Song 🎵
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PHOTO ZOOM -->
+
+<div id="photoModal"
+style="display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.9);z-index:100;
+align-items:center;justify-content:center;"
+onclick="this.style.display='none'">
+
+<img id="largePhoto"
+style="max-width:90%;max-height:85%;
+border:6px solid white;border-radius:20px;">
+
+</div>
+
+
+<!-- PAGE 5 : MUSIC -->
+
+<section id="music">
+
+<div class="card">
+
+<h1>Our Special Song 🌸</h1>
+
+<h2>Phoolon Ka Taron Ka ❤️</h2>
+
+<p>
+Because you will always be
+my favourite sister!
+</p>
+
+<div class="musicbox">
+
+<iframe
+width="100%"
+height="200"
+src="https://www.youtube.com/embed/wDaSiMnAO5U"
+title="Phoolon Ka Taron Ka - Kishore Kumar"
+allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<p>Play this beautiful song! 🎶</p>
+
+</div>
+
+<button onclick="showPage('quiz')">
+Next Surprise 😂
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 6 : QUIZ -->
+
+<section id="quiz">
+
+<div class="card">
+
+<h1>Let's Test You! 😂</h1>
+
+<h2>Who Is The Most Irritating Person?</h2>
+
+<button onclick="quizAnswer('Obviously Sakshi! 😂❤️')">
+A. Sakshi
+</button>
+
+<button onclick="quizAnswer('Nice try Tanvi! 😂')">
+B. Tanvi
+</button>
+
+<p id="answer"></p>
+
+<h2>Who Is Always Right?</h2>
+
+<button onclick="quizAnswer('Correct Answer: TANVI! 👑')">
+Obviously Tanvi!
+</button>
+
+<button onclick="quizAnswer('Wrong! Try Again 😂')">
+Sakshi!
+</button>
+
+<button onclick="showPage('openwhen')">
+Next ❤️
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 7 : OPEN WHEN -->
+
+<section id="openwhen">
+
+<div class="card">
+
+<h1>Open When... 💌</h1>
+
+<p>Some little messages for you!</p>
+
+<div class="envelope"
+onclick="openMessage(0)">
+💌 When You Are Sad
+</div>
+
+<div class="message" id="msg0">
+No matter what happens,
+I'll always be there for you.
+You are never alone! ❤️
+</div>
+
+<div class="envelope"
+onclick="openMessage(1)">
+💌 When You Miss Me
+</div>
+
+<div class="message" id="msg1">
+Remember our crazy memories!
+I miss you too, silly! 🥹
+</div>
+
+<div class="envelope"
+onclick="openMessage(2)">
+💌 When You Want To Laugh
+</div>
+
+<div class="message" id="msg2">
+Just remember that you have
+the world's best sister...
+SAKSHI! 😂
+</div>
+
+<button onclick="showPage('letter')">
+One Special Letter 💗
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 8 : LETTER -->
+
+<section id="letter">
+
+<div class="card">
+
+<h1>To My Dearest Tanvi ❤️</h1>
+
+<p>
+You are not just my sister,
+you are one of the most beautiful
+parts of my life.
+
+<br><br>
+
+We fight, we laugh,
+we irritate each other,
+but I wouldn't trade these memories
+for anything.
+
+<br><br>
+
+No matter how old we grow,
+you will always be my favourite
+little troublemaker.
+
+<br><br>
+
+Love you forever! ❤️
+</p>
+
+<h2>Lots Of Love, Sakshi 🫶</h2>
+
+<button onclick="showPage('final')">
+Final Surprise 🎁
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 9 : FINAL -->
+
+<section id="final">
+
+<div class="card">
+
+<h1>One Last Surprise! 🎀</h1>
+
+<div class="gift" onclick="finalGift()">
+🎁
+</div>
+
+<button onclick="finalGift()">
+OPEN YOUR LAST GIFT ❤️
+</button>
+
+<h1 id="finalwish"></h1>
+
+<p id="finaltext"></p>
+
+<footer>
+Made With Endless Love By Sakshi ❤️
+</footer>
+
+</div>
+
+</section>
+
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll("section").forEach(s=>{
+s.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+window.scrollTo(0,0);
+
+}
+
+function noButton(){
+
+document.getElementById("funny").innerText=
+"Nice try! You cannot escape Tanvi's Birthday! 😂";
+
+}
+
+function quizAnswer(text){
+
+document.getElementById("answer").innerText=text;
+
+}
+
+function openMessage(n){
+
+let msg=document.getElementById("msg"+n);
+
+msg.style.display=
+msg.style.display==="block"?"none":"block";
+
+}
+
+function zoomPhoto(img){
+
+document.getElementById("largePhoto").src=img.src;
+
+document.getElementById("photoModal").style.display="flex";
+
+}
+
+function finalGift(){
+
+document.getElementById("finalwish").innerHTML=
+"HAPPY BIRTHDAY TANVEEEE! 🎂❤️";
+
+document.getElementById("finaltext").innerHTML=
+"You are my forever favourite person! 💗<br>Love you so much!";
+
+for(let i=0;i<100;i++){
+
+let item=document.createElement("div");
+
+item.innerHTML=["💗","✨","💜","🌸","🎉","⭐"]
+[Math.floor(Math.random()*6)];
+
+item.style.position="fixed";
+item.style.left=Math.random()*100+"%";
+item.style.top="-30px";
+item.style.fontSize="25px";
+item.style.zIndex="9999";
+item.style.pointerEvents="none";
+
+document.body.appendChild(item);
+
+item.animate([
+{transform:"translateY(0) rotate(0deg)",opacity:1},
+{transform:"translateY(100vh) rotate(360deg)",opacity:0}
+],{
+duration:3000+Math.random()*3000
+});
+
+setTimeout(()=>item.remove(),6000);
+
+}
+
+}
+
+
+// Floating hearts
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML=["💗","💕","💜","✨","🌸"]
+[Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"%";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},700);
+
+</script>
+
+</body>
+</html>
